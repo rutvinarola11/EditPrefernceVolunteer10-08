@@ -195,13 +195,13 @@ namespace Authentication.User
 		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phAssignedDuties;
 
 		/// <summary>
-		/// phMarkAttendance control.
+		/// phCheckAttendance control.
 		/// </summary>
 		/// <remarks>
 		/// Auto-generated field.
 		/// To modify move field declaration from designer file to code-behind file.
 		/// </remarks>
-		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phMarkAttendance;
+		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phCheckAttendance;
 
 		/// <summary>
 		/// phVolunteerStatus control.
@@ -222,13 +222,13 @@ namespace Authentication.User
 		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phVolunteerApplications;
 
 		/// <summary>
-		/// phManageAttendance control.
+		/// phMarkAttendance control.
 		/// </summary>
 		/// <remarks>
 		/// Auto-generated field.
 		/// To modify move field declaration from designer file to code-behind file.
 		/// </remarks>
-		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phManageAttendance;
+		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phMarkAttendance;
 
 		/// <summary>
 		/// phViewFeedback control.

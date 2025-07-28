@@ -38,14 +38,14 @@ namespace Authentication.User
 			phCreateEvent.Visible = (role == "Organizer");
 			phMyOrganizedEvents.Visible = (role == "Organizer");
 			phVolunteerApplications.Visible = (role == "Organizer");
-			phManageAttendance.Visible = (role == "Organizer");
+			phMarkAttendance.Visible = (role == "Organizer");
 			phViewFeedback.Visible = (role == "Organizer");
 
 			// Volunteer cards
 			phEventsVolunteered.Visible = (role == "Volunteer");
 			phDutiesAssigned.Visible = (role == "Volunteer");
 			phAssignedDuties.Visible = (role == "Volunteer");
-			phMarkAttendance.Visible = (role == "Volunteer");
+			phCheckAttendance.Visible = (role == "Volunteer");
 			phVolunteerStatus.Visible = (role == "Volunteer");
 
 			// Participant cards

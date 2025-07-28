@@ -1,57 +1,29 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterPage.Master" AutoEventWireup="true" CodeBehind="MyVolunteerEvents.aspx.cs" Inherits="Authentication.User.MyVolunteerEvents" %>
+﻿<%@ Page Title="My Volunteer Events" Language="C#" MasterPageFile="~/MasterPage.Master" AutoEventWireup="true" CodeBehind="MyVolunteerEvents.aspx.cs" Inherits="Authentication.User.MyVolunteerEvents" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
- <div class="container">
-        <div class="banner">
-            <h1>My Registered Events</h1>
-            <p>Here are the events you’ve signed up to volunteer for.</p>
-        </div>
+    <h2 class="page-title">📋 My Volunteer Events</h2>
 
-        <asp:Label ID="lblMessage" runat="server" CssClass="success-message" Visible="false" />
+    <asp:Label ID="lblNoEvents" runat="server" Text="You haven’t registered for any events yet." Visible="false" CssClass="text-danger"></asp:Label>
 
-        <asp:Repeater ID="rptMyEvents" runat="server" OnItemCommand="rptMyEvents_ItemCommand">
-            <HeaderTemplate>
-                <div class="grid grid-2" style="margin-top: 30px;">
-            </HeaderTemplate>
+    <asp:Repeater ID="rptMyEvents" runat="server" OnItemCommand="rptMyEvents_ItemCommand">
+        <ItemTemplate>
+            <div class="card mt-3 p-3 shadow-sm">
+                <h4><%# Eval("Title") %></h4>
+                <p><strong>📅 Date:</strong> <%# Eval("Date", "{0:dd MMM yyyy}") %></p>
+                <p><strong>📍 Location:</strong> <%# Eval("Location") %></p>
+                <p><strong>🧾 Status:</strong> <%# Eval("Status") %></p>
 
-            <ItemTemplate>
-    <div class="card">
-        <h3><%# Eval("Title") %></h3>
-        <p><strong>Date:</strong> <%# Eval("Date", "{0:dd MMM yyyy}") %></p>
-        <p><strong>Location:</strong> <%# Eval("Location") %></p>
-        <p><strong>Registered On:</strong> <%# Eval("RegistrationDate", "{0:dd MMM yyyy}") %></p>
+                <div class="btn-group mt-2">
+                    <asp:Button ID="btnCert" runat="server" Text="Download Certificate" CssClass="btn btn-success btn-sm"
+                        CommandName="DownloadCertificate"
+                        CommandArgument='<%# Eval("EventID") %>'
+                        Visible='<%# Convert.ToBoolean(Eval("IsCompleted")) && Convert.ToDateTime(Eval("Date")) <= DateTime.Today %>' />
 
-        <!-- ✅ Download ID button only if status = Approved -->
-        <asp:Button runat="server"
-            Text="Download ID Pass"
-            CommandName="DownloadID"
-            CommandArgument='<%# Eval("ApplicationID") %>'
-            CssClass="submit-button"
-            Visible='<%# Eval("Status").ToString() == "Approved" %>' />
-
-        <!-- ✅ Certificate button (your existing one) -->
-        <asp:Button runat="server" 
-            Text="Download Certificate" 
-            CommandName="DownloadCertificate" 
-            CommandArgument='<%# Eval("EventID") %>' 
-            CssClass="submit-button" 
-            Visible='<%# Convert.ToDateTime(Eval("Date")) <= DateTime.Today %>' />
-
-        <!-- ✅ Cancel Registration button (your existing one) -->
-        <asp:Button runat="server" 
-            Text="Cancel Registration"
-            CommandName="CancelRegistration"
-            CommandArgument='<%# Eval("EventID") %>' 
-            CssClass="submit-button" />
-    </div>
-</ItemTemplate>
-
-            <FooterTemplate>
+                    <asp:Button ID="btnCancel" runat="server" Text="Cancel Registration" CssClass="btn btn-danger btn-sm"
+                        CommandName="CancelRegistration"
+                        CommandArgument='<%# Eval("EventID") %>' />
                 </div>
-            </FooterTemplate>
-        </asp:Repeater>
-
-        <asp:Label ID="lblNoEvents" runat="server" Text="You haven’t registered for any events yet." Visible="false" CssClass="error-message" />
-        <asp:Button ID="btnBackToDashboard1" runat="server" Text="Back to Dashboard" CssClass="submit-button" PostBackUrl="~/User/UserDashboard.aspx" />
-   </div>
-
+            </div>
+        </ItemTemplate>
+    </asp:Repeater>
 </asp:Content>

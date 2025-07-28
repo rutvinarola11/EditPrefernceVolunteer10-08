@@ -1,68 +1,68 @@
-﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="SignupConfirm.aspx.cs" Inherits="Authentication.SignupConfirm" %>
+﻿<%@ Page Title="OTP Verification" Language="C#" MasterPageFile="~/MasterPage.Master" AutoEventWireup="true" CodeBehind="SignupConfirm.aspx.cs" Inherits="Authentication.SignupConfirm" %>
 
-<!DOCTYPE html>
-
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head runat="server">
-<title>OTP Verification</title>
-    <link href="Styles/main.css" rel="stylesheet" type="text/css" />
-</head>
-<body>
-    <form id="form1" runat="server">
-        <div class="form-container">
-            <h3 style="text-align:center; color: #e14658;">OTP Verification</h3>
-
-            <asp:Label ID="lblOtpMessage" runat="server" CssClass="error-message" />
-
-            <p style="text-align:center;">Your OTP is: 
-                <strong id="otpDisplay" style="color: #3f3250;"><%= Session["OTP"] %></strong>
-            </p>
-
-            <div style="text-align:center;">
-                <button type="button" class="submit-button" onclick="copyOTP()">Copy OTP</button>
-            </div>
-
-            <p style="text-align:center;">Time remaining: <span id="timer">60</span> seconds</p>
-
-            <asp:TextBox ID="txtEnteredOtp" runat="server" CssClass="inputbox" placeholder="Enter OTP here" />
-
-            <div style="text-align:center;">
-                <asp:Button ID="btnVerify" runat="server" Text="Verify OTP" CssClass="submit-button" OnClick="btnVerify_Click" />
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+    <div class="modal fade" id="otpModal" tabindex="-1" aria-labelledby="otpModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center">
+                <div class="modal-header">
+                    <h5 class="modal-title w-100" id="otpModalLabel">OTP Verification</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Your OTP is:</p>
+                    <h4 id="otpValue" class="text-danger fw-bold"><%= Session["OTP"] %></h4>
+                    <p>Time remaining: <span id="timer" class="text-primary fw-semibold">60</span> seconds</p>
+                    <button type="button" class="btn btn-outline-primary mt-2" onclick="prefillOTP()">Autofill OTP</button>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
             </div>
         </div>
-    </form>
+    </div>
+
+    <!-- OTP Verification Form -->
+    <div class="form-container">
+        <h3 class="text-center text-danger mb-3">OTP Verification</h3>
+        <asp:Label ID="lblOtpMessage" runat="server" CssClass="text-warning fw-semibold" />
+        <asp:TextBox ID="txtEnteredOtp" runat="server" CssClass="form-control inputbox" placeholder="Enter OTP here" />
+        <div class="text-center">
+            <asp:Button ID="btnVerify" runat="server" Text="Verify OTP" CssClass="submit-button" OnClick="btnVerify_Click" />
+        </div>
+    </div>
 
     <script>
-        var otpText = document.getElementById("otpDisplay")?.textContent || "";
-        var timer = 60;
-        var interval = setInterval(function () {
-            timer--;
-            document.getElementById("timer").textContent = timer;
-            if (timer <= 0) {
-                clearInterval(interval);
-                alert("OTP expired. Please generate a new one.");
-                window.location.href = "Signup.aspx";
-            }
-        }, 1000);
+        let otpText = "";
 
-        function copyOTP() {
-            if (navigator.clipboard) {
-                navigator.clipboard.writeText(otpText).then(function () {
-                    alert("OTP copied to clipboard!");
-                }, function () {
-                    alert("Failed to copy OTP.");
-                });
-            } else {
-                // fallback for older browsers
-                var tempInput = document.createElement("input");
-                tempInput.value = otpText;
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                document.execCommand("copy");
-                document.body.removeChild(tempInput);
-                alert("OTP copied!");
-            }
+        document.addEventListener("DOMContentLoaded", function () {
+            otpText = document.getElementById("otpValue")?.textContent || "";
+
+            // Show Bootstrap modal on load
+            const modal = new bootstrap.Modal(document.getElementById("otpModal"));
+            modal.show();
+
+            // Countdown Timer
+            let timer = 60;
+            const interval = setInterval(() => {
+                timer--;
+                document.getElementById("timer").textContent = timer;
+                if (timer <= 0) {
+                    clearInterval(interval);
+                    alert("OTP expired. Please try again.");
+                    window.location.href = "Signup.aspx";
+                }
+            }, 1000);
+
+            // Show form when modal is closed
+            document.getElementById("otpModal").addEventListener("hidden.bs.modal", () => {
+                document.querySelector(".form-container").style.display = "block";
+            });
+        });
+
+        function prefillOTP() {
+            const input = document.getElementById('<%= txtEnteredOtp.ClientID %>');
+            input.value = otpText;
+            input.focus();
         }
     </script>
-</body>
-</html>
+</asp:Content>

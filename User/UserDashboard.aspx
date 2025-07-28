@@ -127,10 +127,10 @@
     </div>
 
     <!-- NEW: Mark Attendance (Volunteer only) -->
-    <div class="card" runat="server" id="phMarkAttendance" visible="false">
-        <h3>Mark Attendance</h3>
+    <div class="card" runat="server" id="phCheckAttendance" visible="false">
+        <h3>Check Attendance</h3>
         <p>Confirm your event participation</p>
-        <a href="MarkAttendance.aspx" class="submit-button">Submit</a>
+        <a href="CheckAttendance.aspx" class="submit-button">Submit</a>
     </div>
 
     <!-- NEW: Volunteer Status (Volunteer only) -->
@@ -148,10 +148,10 @@
     </div>
 
     <!-- NEW: Manage Event Attendance (Organizer only) -->
-    <div class="card" runat="server" id="phManageAttendance" visible="false">
+    <div class="card" runat="server" id="phMarkAttendance" visible="false">
         <h3>Attendance Manager</h3>
-        <p>Verify attendance for certificates</p>
-        <a href="ManageAttendance.aspx" class="submit-button">Manage</a>
+        <p>Marks attendance for certificates</p>
+        <a href="MarkVolunteerAttendance.aspx" class="submit-button">Manage</a>
     </div>
 
     <!-- NEW: View Feedback (Organizer only) -->
