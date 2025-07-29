@@ -1,180 +1,170 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
-using System.Data.SqlClient;
 using System.Configuration;
+using System.Data.SqlClient;
 using System.IO;
+using System.Web;
 using iTextSharp.text;
 using iTextSharp.text.pdf;
+
 namespace Authentication.User
 {
-    public partial class Certificate : System.Web.UI.Page
-    {
-        protected void Page_Load(object sender, EventArgs e)
-        {
-            if (Session["UserID"] == null || Request.QueryString["eventid"] == null)
-            {
-                Response.Redirect("~/Login.aspx");
-                return;
-            }
+	public partial class Certificate : System.Web.UI.Page
+	{
+		protected void Page_Load(object sender, EventArgs e)
+		{
+			
+		}
 
-            if (!IsPostBack)
-            {
-                LoadCertificatePreview();
-            }
-        }
+		protected void btnDownload_Click(object sender, EventArgs e)
+		{
+			int eventId = Convert.ToInt32(Request.QueryString["eventid"]);
+			int userId = Convert.ToInt32(Session["UserID"]);
+			GenerateCertificate(eventId, userId);
+		}
 
-        private void LoadCertificatePreview()
-        {
-            int userId = Convert.ToInt32(Session["UserID"]);
-            string fullName = Session["FullName"].ToString();
-            int eventId = Convert.ToInt32(Request.QueryString["eventid"]);
-            string eventTitle = "";
-            DateTime eventDate;
+		private void GenerateCertificate(int eventId, int userId)
+		{
+			string volunteerName = "", eventTitle = "", eventDate = "", location = "", role = "";
+			bool isCompleted = false;
 
-            using (SqlConnection con = new SqlConnection(ConfigurationManager.ConnectionStrings["constr"].ConnectionString))
-            {
-                string query = "SELECT Title, Date FROM Events WHERE EventID = @EventID";
-                SqlCommand cmd = new SqlCommand(query, con);
-                cmd.Parameters.AddWithValue("@EventID", eventId);
-                con.Open();
+			string constr = ConfigurationManager.ConnectionStrings["constr"].ConnectionString;
+			using (SqlConnection conn = new SqlConnection(constr))
+			{
+				string query = @"
+                    SELECT 
+                        u.FullName AS VolunteerName,
+                        e.Title AS EventTitle,
+                        FORMAT(e.Date, 'dd MMMM yyyy') AS EventDate,
+                        e.Location,
+                        vc.CategoryName AS Role,
+                        ISNULL(vd.IsCompleted, 0) AS IsCompleted
+                    FROM VolunteerApplications va
+                    INNER JOIN Users u ON va.UserID = u.UserID
+                    INNER JOIN Events e ON va.EventID = e.EventID
+                    LEFT JOIN VolunteerDuties vd ON va.EventID = vd.EventID AND va.UserID = vd.VolunteerID
+                    LEFT JOIN VolunteerCategories vc ON va.CategoryID = vc.CategoryID
+                    WHERE va.EventID = @EventID AND va.UserID = @UserID";
 
-                SqlDataReader reader = cmd.ExecuteReader();
-                if (reader.Read())
-                {
-                    eventTitle = reader["Title"].ToString();
-                    eventDate = Convert.ToDateTime(reader["Date"]);
-                }
-                else
-                {
-                    litCertificateContent.Text = "<p class='error-message'>Invalid event selected.</p>";
-                    btnDownload.Visible = false;
-                    return;
-                }
-                reader.Close();
-            }
+				SqlCommand cmd = new SqlCommand(query, conn);
+				cmd.Parameters.AddWithValue("@EventID", eventId);
+				cmd.Parameters.AddWithValue("@UserID", userId);
 
-            litCertificateContent.Text = $@"
-    <div class='certificate-preview'>
-        <p>This certifies that <strong>{fullName}</strong><br/>
-        has successfully participated in the event<br/>
-        <strong>{eventTitle}</strong><br/>
-        held on <strong>{eventDate:dd MMMM yyyy}</strong>.</p>
-        <br/><br/><em>Issued by EventSphere</em>
-    </div>";
-        }
+				conn.Open();
+				SqlDataReader reader = cmd.ExecuteReader();
+				if (reader.Read())
+				{
+					volunteerName = reader["VolunteerName"].ToString();
+					eventTitle = reader["EventTitle"].ToString();
+					eventDate = reader["EventDate"].ToString();
+					location = reader["Location"].ToString();
+					role = reader["Role"].ToString();
+					isCompleted = Convert.ToBoolean(reader["IsCompleted"]);
+				}
+			}
 
-        protected void btnDownload_Click(object sender, EventArgs e)
-        {
-            if (Session["UserID"] == null || Session["FullName"] == null || Request.QueryString["eventid"] == null)
-            {
-                Response.Redirect("~/Login.aspx");
-                return;
-            }
+			if (!isCompleted)
+			{
+				Response.Write("<script>alert('⚠️ Certificate is only available after duty completion.'); window.location='MyVolunteerEvents.aspx';</script>");
+				return;
+			}
 
-            int userId = Convert.ToInt32(Session["UserID"]);
-            string fullName = Session["FullName"].ToString();
-            int eventId = Convert.ToInt32(Request.QueryString["eventid"]);
-            string eventTitle = "";
-            DateTime eventDate;
+			// Generate PDF
+			Document doc = new Document(PageSize.A4.Rotate(), 40, 40, 60, 60);
+			using (MemoryStream ms = new MemoryStream())
+			{
+				PdfWriter.GetInstance(doc, ms);
+				doc.Open();
 
-            using (SqlConnection con = new SqlConnection(ConfigurationManager.ConnectionStrings["constr"].ConnectionString))
-            {
-                con.Open();
+				// Border
+				Rectangle border = new Rectangle(doc.PageSize)
+				{
+					Left = doc.LeftMargin - 10,
+					Right = doc.PageSize.Width - doc.RightMargin + 10,
+					Top = doc.PageSize.Height - doc.TopMargin + 10,
+					Bottom = doc.BottomMargin - 10,
+					BorderWidth = 4,
+					BorderColor = new BaseColor(41, 128, 185),
+					Border = Rectangle.BOX
+				};
+				doc.Add(border);
 
-                // Check if certificate already exists
-                string checkQuery = "SELECT COUNT(*) FROM Certificates WHERE UserID = @UserID AND EventID = @EventID";
-                SqlCommand checkCmd = new SqlCommand(checkQuery, con);
-                checkCmd.Parameters.AddWithValue("@UserID", userId);
-                checkCmd.Parameters.AddWithValue("@EventID", eventId);
+				// Header
+				Font headingFont = FontFactory.GetFont("Helvetica", 28, Font.BOLD, new BaseColor(41, 128, 185));
+				Paragraph heading = new Paragraph("EventSphere", headingFont)
+				{
+					Alignment = Element.ALIGN_CENTER,
+					SpacingAfter = 20f
+				};
+				doc.Add(heading);
 
-                int existing = (int)checkCmd.ExecuteScalar();
-                if (existing > 0)
-                {
-                    // Already downloaded — show a message and stop further execution
-                    litCertificateContent.Text += "<p class='error-message'>You have already downloaded this certificate.</p>";
-                    return;
-                }
+				// Title
+				Font titleFont = FontFactory.GetFont("Helvetica", 22, Font.BOLD);
+				doc.Add(new Paragraph("Certificate of Volunteer Appreciation", titleFont)
+				{
+					Alignment = Element.ALIGN_CENTER,
+					SpacingAfter = 10f
+				});
 
-                // Get event info
-                string query = "SELECT Title, Date FROM Events WHERE EventID = @EventID";
-                SqlCommand cmd = new SqlCommand(query, con);
-                cmd.Parameters.AddWithValue("@EventID", eventId);
+				Font subtitleFont = FontFactory.GetFont("Helvetica", 14, Font.ITALIC, BaseColor.DARK_GRAY);
+				doc.Add(new Paragraph("Presented with gratitude by EventSphere", subtitleFont)
+				{
+					Alignment = Element.ALIGN_CENTER,
+					SpacingAfter = 25f
+				});
 
-                SqlDataReader reader = cmd.ExecuteReader();
-                if (reader.Read())
-                {
-                    eventTitle = reader["Title"].ToString();
-                    eventDate = Convert.ToDateTime(reader["Date"]);
-                }
-                else
-                {
-                    return;
-                }
-                reader.Close();
+				// Name
+				Font nameFont = FontFactory.GetFont("Times-Bold", 24, Font.BOLD);
+				doc.Add(new Paragraph("This certificate is awarded to", FontFactory.GetFont("Times-Roman", 16, Font.NORMAL))
+				{
+					Alignment = Element.ALIGN_CENTER
+				});
+				doc.Add(new Paragraph(volunteerName, nameFont)
+				{
+					Alignment = Element.ALIGN_CENTER,
+					SpacingAfter = 20f
+				});
 
-                // Insert into Certificates table and update Volunteers
-                string insertQuery = @"
-            INSERT INTO Certificates (UserID, EventID) VALUES (@UserID, @EventID);
-            UPDATE Volunteers SET IsCertificateIssued = 1 WHERE UserID = @UserID AND EventID = @EventID;
-        ";
-                SqlCommand insertCmd = new SqlCommand(insertQuery, con);
-                insertCmd.Parameters.AddWithValue("@UserID", userId);
-                insertCmd.Parameters.AddWithValue("@EventID", eventId);
-                insertCmd.ExecuteNonQuery();
+				// Body text
+				Font bodyFont = FontFactory.GetFont("Helvetica", 13, Font.NORMAL);
+				string bodyText = $"For outstanding service and dedication in the event:\n\n" +
+								  $"“{eventTitle}”\n\nheld on {eventDate} at {location}.\n\n" +
+								  $"Role Undertaken: {role}\n\n" +
+								  $"Your contribution is deeply valued and recognized.";
+				doc.Add(new Paragraph(bodyText, bodyFont)
+				{
+					Alignment = Element.ALIGN_CENTER,
+					SpacingBefore = 10f,
+					SpacingAfter = 30f
+				});
 
-                // Generate PDF
-                using (MemoryStream ms = new MemoryStream())
-                {
-                    Document doc = new Document(PageSize.A4, 60, 60, 80, 60);
-                    PdfWriter writer = PdfWriter.GetInstance(doc, ms);
-                    writer.CloseStream = false;
-                    doc.Open();
+				// Footer
+				PdfPTable footerTable = new PdfPTable(2)
+				{
+					WidthPercentage = 80,
+					HorizontalAlignment = Element.ALIGN_CENTER
+				};
+				footerTable.SetWidths(new float[] { 1f, 1f });
 
-                    Font titleFont = FontFactory.GetFont(FontFactory.TIMES_BOLD, 28, BaseColor.BLACK);
-                    Font subTitleFont = FontFactory.GetFont(FontFactory.TIMES_ROMAN, 18, BaseColor.DARK_GRAY);
-                    Font bodyFont = FontFactory.GetFont(FontFactory.HELVETICA, 14, BaseColor.BLACK);
-                    Font nameFont = FontFactory.GetFont(FontFactory.HELVETICA_BOLD, 20, BaseColor.BLUE);
+				Font footerFont = FontFactory.GetFont("Helvetica", 12, Font.ITALIC, BaseColor.GRAY);
+				footerTable.AddCell(new PdfPCell(new Phrase("_______________________\nOrganizer Signature", footerFont))
+				{
+					Border = Rectangle.NO_BORDER,
+					HorizontalAlignment = Element.ALIGN_CENTER
+				});
+				footerTable.AddCell(new PdfPCell(new Phrase("Issued by EventSphere", footerFont))
+				{
+					Border = Rectangle.NO_BORDER,
+					HorizontalAlignment = Element.ALIGN_CENTER
+				});
+				doc.Add(footerTable);
 
-                    PdfContentByte cb = writer.DirectContent;
-                    cb.Rectangle(40f, 40f, doc.PageSize.Width - 80f, doc.PageSize.Height - 80f);
-                    cb.Stroke();
-
-                    Paragraph title = new Paragraph("Certificate of Participation", titleFont);
-                    title.Alignment = Element.ALIGN_CENTER;
-                    title.SpacingAfter = 30f;
-                    doc.Add(title);
-
-                    Paragraph content = new Paragraph();
-                    content.Alignment = Element.ALIGN_CENTER;
-                    content.SpacingAfter = 20f;
-                    content.Add(new Phrase("This is proudly awarded to\n", bodyFont));
-                    content.Add(new Phrase($"{fullName}\n", nameFont));
-                    content.Add(new Phrase("for their active participation in the event\n", bodyFont));
-                    content.Add(new Phrase($"{eventTitle}\n", subTitleFont));
-                    content.Add(new Phrase($"held on {eventDate:dd MMMM yyyy}.\n", bodyFont));
-                    doc.Add(content);
-
-                    Paragraph footer = new Paragraph("\n\nIssued by EventSphere", bodyFont);
-                    footer.Alignment = Element.ALIGN_CENTER;
-                    doc.Add(footer);
-
-                    Paragraph sign = new Paragraph("\n\n________________________\nEvent Organizer", bodyFont);
-                    sign.Alignment = Element.ALIGN_CENTER;
-                    doc.Add(sign);
-
-                    doc.Close();
-
-                    Response.Clear();
-                    Response.ContentType = "application/pdf";
-                    Response.AddHeader("Content-Disposition", $"attachment;filename=Certificate_{eventTitle}.pdf");
-                    Response.BinaryWrite(ms.ToArray());
-                    Response.End();
-                }
-            }
-        }
-    }
+				doc.Close();
+				Response.ContentType = "application/pdf";
+				Response.AddHeader("content-disposition", "attachment;filename=Volunteer_Certificate.pdf");
+				Response.Cache.SetCacheability(HttpCacheability.NoCache);
+				Response.BinaryWrite(ms.ToArray());
+				Response.End();
+			}
+		}
+	}
 }

@@ -28,7 +28,12 @@ namespace Authentication.User
 		{
 			using (SqlConnection conn = new SqlConnection(connStr))
 			{
-				string query = "SELECT EventID, Title FROM Events WHERE OrganizerID = @OrganizerID";
+				string query = @"
+SELECT DISTINCT e.EventID, e.Title
+FROM Events e
+JOIN VolunteerApplications va ON e.EventID = va.EventID
+WHERE e.OrganizerID = @OrganizerID AND va.Status = 'Approved'";
+
 				SqlCommand cmd = new SqlCommand(query, conn);
 				cmd.Parameters.AddWithValue("@OrganizerID", Session["UserID"]);
 				conn.Open();
@@ -40,6 +45,7 @@ namespace Authentication.User
 				ddlEvents.Items.Insert(0, new ListItem("-- Select Event --", ""));
 			}
 		}
+
 
 		protected void ddlEvents_SelectedIndexChanged(object sender, EventArgs e)
 		{
@@ -105,8 +111,18 @@ WHERE va.EventID = @EventID AND va.Status = 'Approved'
 				DataTable dt = new DataTable();
 				dt.Load(reader);
 
-				gvVolunteers.DataSource = dt;
-				gvVolunteers.DataBind();
+				if (dt.Rows.Count == 0)
+				{
+					lblMessage.Text = "❌ No eligible volunteers found for this event.";
+					gvVolunteers.Visible = false;
+				}
+				else
+				{
+					lblMessage.Text = "";
+					gvVolunteers.Visible = true;
+					gvVolunteers.DataSource = dt;
+					gvVolunteers.DataBind();
+				}
 			}
 		}
 

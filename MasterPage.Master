@@ -36,9 +36,14 @@
                     <a href="Signup.aspx">Signup</a>
                 </asp:PlaceHolder>
 
-                <asp:PlaceHolder ID="phAfterLogin" runat="server">
-                   <a runat="server" href="~/Logout.aspx">Logout</a>
-                </asp:PlaceHolder>
+                 <asp:PlaceHolder ID="phAfterLogin" runat="server">
+                        <span class="navbar-text me-2 text-light">
+                            <% if (Session["UserEmail"] != null) { %>
+                                <%= Session["UserEmail"] %>
+                            <% } %>
+                        </span>
+                        <a href='<%= ResolveUrl("~/Logout.aspx") %>'>Logout</a>
+                    </asp:PlaceHolder>
             </div>
         </div>
         

@@ -43,11 +43,12 @@ namespace Authentication.User
 
 			// Volunteer cards
 			phEventsVolunteered.Visible = (role == "Volunteer");
+			phManageVolunteerEvents.Visible = (role == "Volunteer");
 			phDutiesAssigned.Visible = (role == "Volunteer");
 			phAssignedDuties.Visible = (role == "Volunteer");
 			phCheckAttendance.Visible = (role == "Volunteer");
 			phVolunteerStatus.Visible = (role == "Volunteer");
-
+			
 			// Participant cards
 			phParticipationCount.Visible = (role == "Participant");
 			phParticipationHistory.Visible = (role == "Participant");
@@ -100,16 +101,27 @@ namespace Authentication.User
 				if (role == "Volunteer")
 				{
 					SqlCommand cmdDuties = new SqlCommand(
-						"SELECT COUNT(*) FROM VolunteerDuties WHERE VolunteerID = @UserID", conn);
+	   "SELECT COUNT(*) FROM VolunteerDuties WHERE VolunteerID = @UserID", conn);
 					cmdDuties.Parameters.AddWithValue("@UserID", userId);
 					litDutiesAssigned.Text = cmdDuties.ExecuteScalar().ToString();
 
+					// Count unique events volunteered (approved applications)
 					SqlCommand cmdEventsVolunteered = new SqlCommand(@"
-                        SELECT COUNT(DISTINCT EventID)
-                        FROM VolunteerApplications
-                        WHERE UserID = @UserID AND Status = 'Approved'", conn);
+        SELECT COUNT(DISTINCT EventID)
+        FROM VolunteerApplications
+        WHERE UserID = @UserID AND Status = 'Approved'", conn);
 					cmdEventsVolunteered.Parameters.AddWithValue("@UserID", userId);
 					litEventsVolunteered.Text = cmdEventsVolunteered.ExecuteScalar().ToString();
+
+					// Count certificates earned (based on completed duties)
+					SqlCommand cmdCertificates = new SqlCommand(@"
+        SELECT COUNT(DISTINCT EventID)
+        FROM VolunteerDuties
+        WHERE VolunteerID = @UserID AND IsCompleted = 1", conn);
+					cmdCertificates.Parameters.AddWithValue("@UserID", userId);
+					litCertificatesEarned.Text = cmdCertificates.ExecuteScalar().ToString();
+
+					phCertificatesEarned.Visible = true; // Ensure visibility.ExecuteScalar().ToString();
 				}
 
 				if (role == "Participant")

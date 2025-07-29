@@ -94,8 +94,10 @@
     <Content Include="User\CloseEvent.aspx" />
     <Content Include="User\CreateEvent.aspx" />
     <Content Include="User\DownloadID.aspx" />
+    <Content Include="User\EditVolunteerPreference.aspx" />
     <Content Include="User\EventDetails.aspx" />
     <Content Include="User\EventTicket.aspx" />
+    <Content Include="User\ManageVolunteeringEvents.aspx" />
     <Content Include="User\MarkVolunteerAttendance.aspx" />
     <Content Include="User\MarkVolunteerTask.aspx" />
     <Content Include="User\MyOrganizedEvents.aspx" />
@@ -233,6 +235,13 @@
     <Compile Include="User\DownloadID.aspx.designer.cs">
       <DependentUpon>DownloadID.aspx</DependentUpon>
     </Compile>
+    <Compile Include="User\EditVolunteerPreference.aspx.cs">
+      <DependentUpon>EditVolunteerPreference.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\EditVolunteerPreference.aspx.designer.cs">
+      <DependentUpon>EditVolunteerPreference.aspx</DependentUpon>
+    </Compile>
     <Compile Include="User\EventDetails.aspx.cs">
       <DependentUpon>EventDetails.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -246,6 +255,13 @@
     </Compile>
     <Compile Include="User\EventTicket.aspx.designer.cs">
       <DependentUpon>EventTicket.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\ManageVolunteeringEvents.aspx.cs">
+      <DependentUpon>ManageVolunteeringEvents.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\ManageVolunteeringEvents.aspx.designer.cs">
+      <DependentUpon>ManageVolunteeringEvents.aspx</DependentUpon>
     </Compile>
     <Compile Include="User\MarkVolunteerAttendance.aspx.cs">
       <DependentUpon>MarkVolunteerAttendance.aspx</DependentUpon>

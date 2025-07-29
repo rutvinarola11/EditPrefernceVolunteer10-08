@@ -119,6 +119,12 @@
         <a href="Feedback.aspx" class="submit-button">Give Feedback</a>
     </div>
 
+    <!-- NEW: Manage Volunteering Events (Volunteer only) -->
+<div class="card" runat="server" id="phManageVolunteerEvents" visible="false">
+    <h3>Manage Volunteering Events</h3>
+    <p>Oversee events you're volunteering in and their duties</p>
+    <a href="ManageVolunteeringEvents.aspx" class="submit-button">Manage</a>
+</div>
     <!-- NEW: View Assigned Duties (Volunteer only) -->
     <div class="card" runat="server" id="phAssignedDuties" visible="false">
         <h3>Assigned Duties</h3>
@@ -126,7 +132,7 @@
         <a href="AssignedDuties.aspx" class="submit-button">View</a>
     </div>
 
-    <!-- NEW: Mark Attendance (Volunteer only) -->
+    <!-- NEW: Check Attendance (Volunteer only) -->
     <div class="card" runat="server" id="phCheckAttendance" visible="false">
         <h3>Check Attendance</h3>
         <p>Confirm your event participation</p>
