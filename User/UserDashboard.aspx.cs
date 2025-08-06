@@ -27,42 +27,50 @@ namespace Authentication.User
 			}
 		}
 
-		// ✅ Set visibility of cards based on role
 		private void SetCardVisibility()
 		{
-			string role = Session["Role"].ToString();
+			string role = Session["Role"]?.ToString();
 
-			// Organizer cards
-			phEventsCreated.Visible = (role == "Organizer");
-			phParticipantsRegistered.Visible = (role == "Organizer");
-			phCreateEvent.Visible = (role == "Organizer");
-			phMyOrganizedEvents.Visible = (role == "Organizer");
-			phVolunteerApplications.Visible = (role == "Organizer");
-			phMarkAttendance.Visible = (role == "Organizer");
-			phViewFeedback.Visible = (role == "Organizer");
+			// Organizer Section
+			bool isOrganizer = role == "Organizer";
+			phCreateEvent.Visible = isOrganizer;
+			phMyOrganizedEvents.Visible = isOrganizer;
+			phVolunteerApplications.Visible = isOrganizer;
+			phApprovedVolunteerList.Visible = isOrganizer;
+			phParticipantManager.Visible = isOrganizer;
+			phMarkAttendance.Visible = isOrganizer;
+			phEventReport.Visible = isOrganizer;
+			phViewFeedback.Visible = isOrganizer;
+			phEventsCreated.Visible = isOrganizer;
+			phParticipantsRegistered.Visible = isOrganizer;
 
-			// Volunteer cards
-			phEventsVolunteered.Visible = (role == "Volunteer");
-			phManageVolunteerEvents.Visible = (role == "Volunteer");
-			phDutiesAssigned.Visible = (role == "Volunteer");
-			phAssignedDuties.Visible = (role == "Volunteer");
-			phCheckAttendance.Visible = (role == "Volunteer");
-			phVolunteerStatus.Visible = (role == "Volunteer");
-			
-			// Participant cards
-			phParticipationCount.Visible = (role == "Participant");
-			phParticipationHistory.Visible = (role == "Participant");
-			phFeedback.Visible = (role == "Participant");
+			// Volunteer Section
+			bool isVolunteer = role == "Volunteer";
+			phManageVolunteerEvents.Visible = isVolunteer;
+			phAssignedDuties.Visible = isVolunteer;
+			phCheckAttendance.Visible = isVolunteer;
+			phVolunteerStatus.Visible = isVolunteer;
+			phFeedbackVolunteer.Visible = isVolunteer;
+			phEventsVolunteered.Visible = isVolunteer;
+			phDutiesAssigned.Visible = isVolunteer;
 
-			// Shared cards
-			phMyVolunteerEvents.Visible = (role == "Participant" || role == "Volunteer");
+			// Participant Section
+			bool isParticipant = role == "Participant";
+			phParticipationCount.Visible = isParticipant;
+			phParticipationHistory.Visible = isParticipant;
+			phFeedbackParticipant.Visible = isParticipant;
+			phBookmarkedEvents.Visible = isParticipant;
+			phInviteFriends.Visible = isParticipant;
+
+			// Shared (Volunteer + Participant)
+			bool isVolunteerOrParticipant = isVolunteer || isParticipant;
+			phMyVolunteerEvents.Visible = isVolunteerOrParticipant;
+			phCertificatesEarned.Visible = isVolunteerOrParticipant;
+
+			// Shared across all roles
 			phBrowseEvents.Visible = true;
-
-			// Certificates shown only to Volunteer and Participant
-			phCertificatesEarned.Visible = (role == "Participant" || role == "Volunteer");
 		}
 
-		// ✅ Load statistics based on role
 		private void LoadDashboardStats()
 		{
 			int userId = Convert.ToInt32(Session["UserID"]);
@@ -75,16 +83,14 @@ namespace Authentication.User
 
 				if (role == "Participant" || role == "Volunteer")
 				{
-					SqlCommand cmdCertificates = new SqlCommand(
-						"SELECT COUNT(*) FROM Certificates WHERE UserID = @UserID", conn);
+					SqlCommand cmdCertificates = new SqlCommand("SELECT COUNT(*) FROM Certificates WHERE UserID = @UserID", conn);
 					cmdCertificates.Parameters.AddWithValue("@UserID", userId);
 					litCertificatesEarned.Text = cmdCertificates.ExecuteScalar().ToString();
 				}
 
 				if (role == "Organizer")
 				{
-					SqlCommand cmdCreated = new SqlCommand(
-						"SELECT COUNT(*) FROM Events WHERE OrganizerID = @UserID", conn);
+					SqlCommand cmdCreated = new SqlCommand("SELECT COUNT(*) FROM Events WHERE OrganizerID = @UserID", conn);
 					cmdCreated.Parameters.AddWithValue("@UserID", userId);
 					litEventsCreated.Text = cmdCreated.ExecuteScalar().ToString();
 
@@ -100,43 +106,24 @@ namespace Authentication.User
 
 				if (role == "Volunteer")
 				{
-					SqlCommand cmdDuties = new SqlCommand(
-	   "SELECT COUNT(*) FROM VolunteerDuties WHERE VolunteerID = @UserID", conn);
+					SqlCommand cmdDuties = new SqlCommand("SELECT COUNT(*) FROM VolunteerDuties WHERE VolunteerID = @UserID", conn);
 					cmdDuties.Parameters.AddWithValue("@UserID", userId);
 					litDutiesAssigned.Text = cmdDuties.ExecuteScalar().ToString();
 
-					// Count unique events volunteered (approved applications)
-					SqlCommand cmdEventsVolunteered = new SqlCommand(@"
-        SELECT COUNT(DISTINCT EventID)
-        FROM VolunteerApplications
-        WHERE UserID = @UserID AND Status = 'Approved'", conn);
+					SqlCommand cmdEventsVolunteered = new SqlCommand("SELECT COUNT(DISTINCT EventID) FROM VolunteerApplications WHERE UserID = @UserID AND Status = 'Approved'", conn);
 					cmdEventsVolunteered.Parameters.AddWithValue("@UserID", userId);
 					litEventsVolunteered.Text = cmdEventsVolunteered.ExecuteScalar().ToString();
-
-					// Count certificates earned (based on completed duties)
-					SqlCommand cmdCertificates = new SqlCommand(@"
-        SELECT COUNT(DISTINCT EventID)
-        FROM VolunteerDuties
-        WHERE VolunteerID = @UserID AND IsCompleted = 1", conn);
-					cmdCertificates.Parameters.AddWithValue("@UserID", userId);
-					litCertificatesEarned.Text = cmdCertificates.ExecuteScalar().ToString();
-
-					phCertificatesEarned.Visible = true; // Ensure visibility.ExecuteScalar().ToString();
 				}
 
 				if (role == "Participant")
 				{
-					SqlCommand cmdParticipation = new SqlCommand(@"
-                        SELECT COUNT(DISTINCT EventID)
-                        FROM ParticipantRegistrations
-                        WHERE UserID = @UserID", conn);
+					SqlCommand cmdParticipation = new SqlCommand("SELECT COUNT(DISTINCT EventID) FROM ParticipantRegistrations WHERE UserID = @UserID", conn);
 					cmdParticipation.Parameters.AddWithValue("@UserID", userId);
 					litParticipationCount.Text = cmdParticipation.ExecuteScalar().ToString();
 				}
 			}
 		}
 
-		// ✅ Show modal if an approved application exists (only once)
 		private void CheckApprovedApplication(int userId)
 		{
 			try
@@ -157,32 +144,22 @@ namespace Authentication.User
 					if (result != null)
 					{
 						int applicationId = Convert.ToInt32(result);
-
-						// Store in ViewState for download
 						ViewState["ApprovedApplicationID"] = applicationId;
 
-						// Mark as shown
-						SqlCommand updateCmd = new SqlCommand(
-							"UPDATE VolunteerApplications SET IsNotificationShown=1 WHERE ApplicationID=@AID", conn);
+						SqlCommand updateCmd = new SqlCommand("UPDATE VolunteerApplications SET IsNotificationShown=1 WHERE ApplicationID=@AID", conn);
 						updateCmd.Parameters.AddWithValue("@AID", applicationId);
 						updateCmd.ExecuteNonQuery();
 
-						// Trigger Bootstrap modal
-						ScriptManager.RegisterStartupScript(
-							this, this.GetType(),
-							"ShowApprovedModal",
-							"var myModal = new bootstrap.Modal(document.getElementById('approvedModal')); myModal.show();",
-							true);
+						ScriptManager.RegisterStartupScript(this, this.GetType(), "ShowApprovedModal", "var myModal = new bootstrap.Modal(document.getElementById('approvedModal')); myModal.show();", true);
 					}
 				}
 			}
 			catch
 			{
-				// optional: log error
+				// Log error
 			}
 		}
 
-		// ✅ On click of "Download ID Pass" in modal
 		protected void btnDownloadID_Click(object sender, EventArgs e)
 		{
 			if (ViewState["ApprovedApplicationID"] != null)
@@ -192,7 +169,6 @@ namespace Authentication.User
 			}
 		}
 
-		// ✅ Load upcoming events
 		private void LoadUpcomingEvents()
 		{
 			int userId = Convert.ToInt32(Session["UserID"]);

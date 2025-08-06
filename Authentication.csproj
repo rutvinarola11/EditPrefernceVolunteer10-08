@@ -112,6 +112,8 @@
     <Content Include="User\ViewEventFeedback.aspx" />
     <Content Include="User\ViewVolunteerDuties.aspx" />
     <Content Include="User\ViewVolunteers.aspx" />
+    <Content Include="User\ViewVolunteersApplication.aspx" />
+    <Content Include="User\VolunteerStatus.aspx" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -360,6 +362,20 @@
     </Compile>
     <Compile Include="User\ViewVolunteers.aspx.designer.cs">
       <DependentUpon>ViewVolunteers.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\ViewVolunteersApplication.aspx.cs">
+      <DependentUpon>ViewVolunteersApplication.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\ViewVolunteersApplication.aspx.designer.cs">
+      <DependentUpon>ViewVolunteersApplication.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User\VolunteerStatus.aspx.cs">
+      <DependentUpon>VolunteerStatus.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User\VolunteerStatus.aspx.designer.cs">
+      <DependentUpon>VolunteerStatus.aspx</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>

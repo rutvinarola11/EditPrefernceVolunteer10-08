@@ -22,7 +22,7 @@
                         CssClass="btn btn-success btn-sm me-2"
                         CommandName="DownloadCertificate"
                         CommandArgument='<%# Eval("VolunteerID") + "|" + Eval("EventID") %>'
-                        Visible='<%# Convert.ToBoolean(Eval("IsCompleted")) && Convert.ToDateTime(Eval("Date")) <= DateTime.Today %>' />
+                        Visible='<%# Convert.ToBoolean(Eval("IsCompleted")) && Convert.ToDateTime(Eval("Date")).Date <= DateTime.Today %>' />
 
                     <asp:Button ID="btnFeedback" runat="server" Text="💬 Give Feedback"
                         CssClass="btn btn-primary btn-sm"

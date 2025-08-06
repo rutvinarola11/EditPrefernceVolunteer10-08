@@ -123,15 +123,6 @@ namespace Authentication.User
 		protected global::System.Web.UI.WebControls.Literal litCertificatesEarned;
 
 		/// <summary>
-		/// phBrowseEvents control.
-		/// </summary>
-		/// <remarks>
-		/// Auto-generated field.
-		/// To modify move field declaration from designer file to code-behind file.
-		/// </remarks>
-		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phBrowseEvents;
-
-		/// <summary>
 		/// phCreateEvent control.
 		/// </summary>
 		/// <remarks>
@@ -139,24 +130,6 @@ namespace Authentication.User
 		/// To modify move field declaration from designer file to code-behind file.
 		/// </remarks>
 		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phCreateEvent;
-
-		/// <summary>
-		/// phMyVolunteerEvents control.
-		/// </summary>
-		/// <remarks>
-		/// Auto-generated field.
-		/// To modify move field declaration from designer file to code-behind file.
-		/// </remarks>
-		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phMyVolunteerEvents;
-
-		/// <summary>
-		/// btnDownloadID control.
-		/// </summary>
-		/// <remarks>
-		/// Auto-generated field.
-		/// To modify move field declaration from designer file to code-behind file.
-		/// </remarks>
-		protected global::System.Web.UI.WebControls.Button btnDownloadID;
 
 		/// <summary>
 		/// phMyOrganizedEvents control.
@@ -168,31 +141,157 @@ namespace Authentication.User
 		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phMyOrganizedEvents;
 
 		/// <summary>
-		/// phParticipationHistory control.
+		/// phBrowseEventsOrganizer control.
 		/// </summary>
 		/// <remarks>
 		/// Auto-generated field.
 		/// To modify move field declaration from designer file to code-behind file.
 		/// </remarks>
-		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phParticipationHistory;
+		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phBrowseEventsOrganizer;
 
 		/// <summary>
-		/// phFeedback control.
+		/// Div1 control.
 		/// </summary>
 		/// <remarks>
 		/// Auto-generated field.
 		/// To modify move field declaration from designer file to code-behind file.
 		/// </remarks>
-		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phFeedback;
+		protected global::System.Web.UI.HtmlControls.HtmlGenericControl Div1;
 
 		/// <summary>
-		/// phManageVolunteerEvents control.
+		/// phApprovedVolunteerList control.
 		/// </summary>
 		/// <remarks>
 		/// Auto-generated field.
 		/// To modify move field declaration from designer file to code-behind file.
 		/// </remarks>
-		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phManageVolunteerEvents;
+		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phApprovedVolunteerList;
+
+		/// <summary>
+		/// Div2 control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.HtmlControls.HtmlGenericControl Div2;
+
+		/// <summary>
+		/// Div3 control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.HtmlControls.HtmlGenericControl Div3;
+
+		/// <summary>
+		/// phAttendanceManager control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phAttendanceManager;
+
+		/// <summary>
+		/// phDownloadReport control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phDownloadReport;
+
+		/// <summary>
+		/// Div4 control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.HtmlControls.HtmlGenericControl Div4;
+
+		/// <summary>
+		/// phVolunteerApplications control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phVolunteerApplications;
+
+		/// <summary>
+		/// phApprovedVolunteers control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phApprovedVolunteers;
+
+		/// <summary>
+		/// phParticipantManager control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phParticipantManager;
+
+		/// <summary>
+		/// phParticipantReport control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phParticipantReport;
+
+		/// <summary>
+		/// phMarkAttendance control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phMarkAttendance;
+
+		/// <summary>
+		/// phEventReport control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phEventReport;
+
+		/// <summary>
+		/// phViewFeedback control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phViewFeedback;
+
+		/// <summary>
+		/// phBrowseEvents control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phBrowseEvents;
+
+		/// <summary>
+		/// phMyVolunteerEvents control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phMyVolunteerEvents;
 
 		/// <summary>
 		/// phAssignedDuties control.
@@ -222,31 +321,76 @@ namespace Authentication.User
 		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phVolunteerStatus;
 
 		/// <summary>
-		/// phVolunteerApplications control.
+		/// phManageVolunteerEvents control.
 		/// </summary>
 		/// <remarks>
 		/// Auto-generated field.
 		/// To modify move field declaration from designer file to code-behind file.
 		/// </remarks>
-		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phVolunteerApplications;
+		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phManageVolunteerEvents;
 
 		/// <summary>
-		/// phMarkAttendance control.
+		/// phFeedbackVolunteer control.
 		/// </summary>
 		/// <remarks>
 		/// Auto-generated field.
 		/// To modify move field declaration from designer file to code-behind file.
 		/// </remarks>
-		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phMarkAttendance;
+		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phFeedbackVolunteer;
 
 		/// <summary>
-		/// phViewFeedback control.
+		/// phBrowseEventsParticipant control.
 		/// </summary>
 		/// <remarks>
 		/// Auto-generated field.
 		/// To modify move field declaration from designer file to code-behind file.
 		/// </remarks>
-		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phViewFeedback;
+		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phBrowseEventsParticipant;
+
+		/// <summary>
+		/// phBookmarkedEvents control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phBookmarkedEvents;
+
+		/// <summary>
+		/// phParticipationHistory control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phParticipationHistory;
+
+		/// <summary>
+		/// phManageParticipation control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phManageParticipation;
+
+		/// <summary>
+		/// phFeedbackParticipant control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phFeedbackParticipant;
+
+		/// <summary>
+		/// phInviteFriends control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.HtmlControls.HtmlGenericControl phInviteFriends;
 
 		/// <summary>
 		/// litUpcomingEvents control.
@@ -256,6 +400,15 @@ namespace Authentication.User
 		/// To modify move field declaration from designer file to code-behind file.
 		/// </remarks>
 		protected global::System.Web.UI.WebControls.Literal litUpcomingEvents;
+
+		/// <summary>
+		/// btnDownloadID control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.WebControls.Button btnDownloadID;
 
 		/// <summary>
 		/// litModalScript control.

@@ -17,9 +17,22 @@ namespace Authentication.User
 
 		protected void btnDownload_Click(object sender, EventArgs e)
 		{
-			int eventId = Convert.ToInt32(Request.QueryString["eventid"]);
-			int userId = Convert.ToInt32(Session["UserID"]);
-			GenerateCertificate(eventId, userId);
+			if (Request.QueryString["eventid"] == null || Session["UserID"] == null)
+				{
+					Response.Redirect("~/User/MyVolunteerEvents.aspx");
+					return;
+				}
+
+				if (!int.TryParse(Request.QueryString["eventid"], out int eventId))
+				{
+					Response.Redirect("~/User/MyVolunteerEvents.aspx");
+					return;
+				}
+
+				int userId = Convert.ToInt32(Session["UserID"]);
+				GenerateCertificate(eventId, userId);
+
+
 		}
 
 		private void GenerateCertificate(int eventId, int userId)
@@ -60,6 +73,11 @@ namespace Authentication.User
 					role = reader["Role"].ToString();
 					isCompleted = Convert.ToBoolean(reader["IsCompleted"]);
 				}
+			}
+			if (string.IsNullOrEmpty(volunteerName))
+			{
+				Response.Write("<script>alert('Volunteer record not found.'); window.location='MyVolunteerEvents.aspx';</script>");
+				return;
 			}
 
 			if (!isCompleted)
@@ -159,11 +177,13 @@ namespace Authentication.User
 				doc.Add(footerTable);
 
 				doc.Close();
+				Response.Clear();
 				Response.ContentType = "application/pdf";
 				Response.AddHeader("content-disposition", "attachment;filename=Volunteer_Certificate.pdf");
 				Response.Cache.SetCacheability(HttpCacheability.NoCache);
 				Response.BinaryWrite(ms.ToArray());
 				Response.End();
+
 			}
 		}
 	}

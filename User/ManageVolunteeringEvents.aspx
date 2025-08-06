@@ -27,7 +27,7 @@
                        <div class="mt-3 text-end d-flex justify-content-end gap-2 flex-wrap">
     <asp:HyperLink ID="btnEditPreference" runat="server"
         CssClass="btn btn-outline-primary btn-sm"
-        NavigateUrl='<%# $"~/User/EditPreference.aspx?eventId={Eval("EventID")}" %>'>
+        NavigateUrl='<%# $"~/User/EditVolunteerPreference.aspx?eventId={Eval("EventID")}" %>'>
         Edit Preference
     </asp:HyperLink>
 

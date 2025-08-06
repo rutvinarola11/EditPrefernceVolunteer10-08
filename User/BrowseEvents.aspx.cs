@@ -1,140 +1,154 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.UI;
-using System.Web.UI.WebControls;
 using System.Data;
 using System.Data.SqlClient;
 using System.Configuration;
-using System.Text;
+using System.Web.UI.WebControls;
+using System.Web.UI;
+
 namespace Authentication.User
 {
-    public partial class BrowseEvents : System.Web.UI.Page
-    {
-        protected void Page_Load(object sender, EventArgs e)
-        {
-            if (!IsPostBack)
-            {
-                if (Session["UserID"] == null)
-                {
-                    Response.Redirect("~/Login.aspx");
-                    return;
-                }
+	public partial class BrowseEvents : System.Web.UI.Page
+	{
+		private string connStr => ConfigurationManager.ConnectionStrings["constr"].ConnectionString;
+		private int UserId => Convert.ToInt32(Session["UserID"]);
+		private string UserRole => Session["Role"]?.ToString();
 
-                ddlStatus.SelectedValue = "All";
-                PopulateCategoryDropdown();
-                LoadEvents();
-            }
-        }
+		protected void Page_Load(object sender, EventArgs e)
+		{
+			if (Session["UserID"] == null || string.IsNullOrEmpty(UserRole))
+			{
+				Response.Redirect("~/Login.aspx");
+				return;
+			}
 
-        private void PopulateCategoryDropdown()
-        {
-            string connStr = ConfigurationManager.ConnectionStrings["constr"].ConnectionString;
-            using (SqlConnection con = new SqlConnection(connStr))
-            {
-                SqlCommand cmd = new SqlCommand("SELECT CategoryID, CategoryName FROM EventCategories", con);
-                con.Open();
-                ddlCategory.DataSource = cmd.ExecuteReader();
-                ddlCategory.DataTextField = "CategoryName";
-                ddlCategory.DataValueField = "CategoryID";
-                ddlCategory.DataBind();
-                ddlCategory.Items.Insert(0, new ListItem("All", "All"));
-            }
-        }
+			if (!IsPostBack)
+			{
+				ddlStatus.SelectedValue = "All";
+				PopulateCategoryDropdown();
+				LoadEvents();
+			}
+		}
 
-        protected void Filter_Changed(object sender, EventArgs e)
-        {
-            LoadEvents();
-        }
+		private void PopulateCategoryDropdown()
+		{
+			using (SqlConnection con = new SqlConnection(connStr))
+			{
+				SqlCommand cmd = new SqlCommand("SELECT CategoryID, CategoryName FROM EventCategories", con);
+				con.Open();
+				ddlCategory.DataSource = cmd.ExecuteReader();
+				ddlCategory.DataTextField = "CategoryName";
+				ddlCategory.DataValueField = "CategoryID";
+				ddlCategory.DataBind();
+				ddlCategory.Items.Insert(0, new ListItem("All", "All"));
+			}
+		}
 
-        protected void btnClear_Click(object sender, EventArgs e)
-        {
-            ddlCategory.SelectedValue = "All";
-            ddlStatus.SelectedValue = "All";
-            txtLocation.Text = "";
-            LoadEvents();
-        }
+		protected void Filter_Changed(object sender, EventArgs e) => LoadEvents();
 
-        private void LoadEvents()
-        {
-            string connStr = ConfigurationManager.ConnectionStrings["constr"].ConnectionString;
-            int userId = Convert.ToInt32(Session["UserID"]);
-            string role = Session["Role"].ToString();
+		protected void btnClear_Click(object sender, EventArgs e)
+		{
+			ddlCategory.SelectedValue = "All";
+			ddlStatus.SelectedValue = "All";
+			txtLocation.Text = string.Empty;
+			LoadEvents();
+		}
 
-            using (SqlConnection con = new SqlConnection(connStr))
-            {
-                StringBuilder queryBuilder = new StringBuilder();
-                queryBuilder.Append("SELECT E.EventID, E.Title, E.Description, E.Date, E.Location FROM Events E WHERE 1=1 ");
+		private void LoadEvents()
+		{
+			using (SqlConnection con = new SqlConnection(connStr))
+			{
+				con.Open();
 
-                if (role == "Organizer")
-                    queryBuilder.Append("AND E.OrganizerID = @UserID ");
-                else if (role == "Volunteer")
-                    queryBuilder.Append("AND E.IsVolunteerOpen = 1 ");
-                else if (role == "Participant")
-                    queryBuilder.Append("AND E.IsParticipantOpen = 1 ");
+				string baseFilter = @"((@Role = 'Organizer') OR (@Role = 'Volunteer' AND IsVolunteerOpen = 1) OR (@Role = 'Participant' AND IsParticipantOpen = 1))";
+				string categoryFilter = ddlCategory.SelectedValue != "All" ? " AND CategoryID = @CategoryID" : "";
+				string locationFilter = !string.IsNullOrWhiteSpace(txtLocation.Text) ? " AND Location LIKE @Location" : "";
 
-                if (ddlCategory.SelectedValue != "All")
-                    queryBuilder.Append("AND E.CategoryID = @CategoryID ");
+				// Ongoing Events (future or today)
+				string queryOngoing = $@"
+            SELECT * FROM Events 
+            WHERE Date >= CAST(GETDATE() AS DATE)
+            AND {baseFilter}
+            {categoryFilter}
+            {locationFilter}
+            ORDER BY Date ASC";
 
-                if (!string.IsNullOrWhiteSpace(txtLocation.Text))
-                    queryBuilder.Append("AND E.Location LIKE @Location ");
+				SqlCommand cmdOngoing = new SqlCommand(queryOngoing, con);
+				cmdOngoing.Parameters.AddWithValue("@Role", UserRole);
+				if (categoryFilter != "") cmdOngoing.Parameters.AddWithValue("@CategoryID", ddlCategory.SelectedValue);
+				if (locationFilter != "") cmdOngoing.Parameters.AddWithValue("@Location", "%" + txtLocation.Text.Trim() + "%");
 
-                if (ddlStatus.SelectedValue != "All")
-                    queryBuilder.Append("AND E.Status = @Status ");
+				DataTable dtOngoing = new DataTable();
+				new SqlDataAdapter(cmdOngoing).Fill(dtOngoing);
+				rptOngoingEvents.DataSource = dtOngoing;
+				rptOngoingEvents.DataBind();
+				pnlOngoing.Visible = dtOngoing.Rows.Count > 0;
 
-                queryBuilder.Append("ORDER BY E.Date ASC");
+				// Completed Events (from current month only)
+				string queryCompleted = $@"
+            SELECT * FROM Events 
+            WHERE Date < CAST(GETDATE() AS DATE)
+            AND MONTH(Date) = MONTH(GETDATE()) 
+            AND YEAR(Date) = YEAR(GETDATE())
+            AND {baseFilter}
+            {categoryFilter}
+            {locationFilter}
+            ORDER BY Date DESC";
 
-                using (SqlCommand cmd = new SqlCommand(queryBuilder.ToString(), con))
-                {
-                    if (role == "Organizer")
-                        cmd.Parameters.AddWithValue("@UserID", userId);
+				SqlCommand cmdCompleted = new SqlCommand(queryCompleted, con);
+				cmdCompleted.Parameters.AddWithValue("@Role", UserRole);
+				if (categoryFilter != "") cmdCompleted.Parameters.AddWithValue("@CategoryID", ddlCategory.SelectedValue);
+				if (locationFilter != "") cmdCompleted.Parameters.AddWithValue("@Location", "%" + txtLocation.Text.Trim() + "%");
 
-                    if (ddlCategory.SelectedValue != "All")
-                        cmd.Parameters.AddWithValue("@CategoryID", ddlCategory.SelectedValue);
+				DataTable dtCompleted = new DataTable();
+				new SqlDataAdapter(cmdCompleted).Fill(dtCompleted);
+				rptCompletedEvents.DataSource = dtCompleted;
+				rptCompletedEvents.DataBind();
+				pnlCompleted.Visible = dtCompleted.Rows.Count > 0;
 
-                    if (!string.IsNullOrWhiteSpace(txtLocation.Text))
-                        cmd.Parameters.AddWithValue("@Location", "%" + txtLocation.Text.Trim() + "%");
+				// Show message if no events at all
+				lblNoEvents.Visible = !pnlOngoing.Visible && !pnlCompleted.Visible;
+			}
+		}
 
-                    if (ddlStatus.SelectedValue != "All")
-                        cmd.Parameters.AddWithValue("@Status", ddlStatus.SelectedValue);
+		protected void rptEvents_ItemCommand(object source, RepeaterCommandEventArgs e)
+		{
+			int eventId = Convert.ToInt32(e.CommandArgument);
 
-                    SqlDataAdapter da = new SqlDataAdapter(cmd);
-                    DataTable dt = new DataTable();
-                    da.Fill(dt);
+			switch (e.CommandName)
+			{
+				case "Register":
+					Response.Redirect($"ApplyVolunteer.aspx?eventid={eventId}");
+					break;
+				case "Apply":
+					Response.Redirect($"ApplyParticipant.aspx?eventid={eventId}");
+					break;
+				case "ViewDetails":
+					Response.Redirect($"EventDetails.aspx?eventid={eventId}");
+					break;
+				case "Bookmark":
+					using (SqlConnection conn = new SqlConnection(connStr))
+					{
+						conn.Open();
+						SqlCommand checkCmd = new SqlCommand("SELECT COUNT(*) FROM BookmarkedEvents WHERE UserID=@UserID AND EventID=@EventID", conn);
+						checkCmd.Parameters.AddWithValue("@UserID", UserId);
+						checkCmd.Parameters.AddWithValue("@EventID", eventId);
 
-                    rptEvents.DataSource = dt;
-                    rptEvents.DataBind();
-
-                    lblNoEvents.Visible = (dt.Rows.Count == 0);
-                }
-            }
-        }
-
-
-        protected void rptEvents_ItemCommand(object source, RepeaterCommandEventArgs e)
-        {
-            int eventId = Convert.ToInt32(e.CommandArgument);
-            string role = Session["Role"].ToString();
-
-            if (e.CommandName == "Register")
-            {
-                if (role == "Participant")
-                    Response.Redirect($"RegisterForEvent.aspx?eventid={eventId}");
-                else if (role == "Volunteer")
-                    Response.Redirect($"ApplyVolunteer.aspx?eventid={eventId}");
-            }
-            else if (e.CommandName == "ViewDetails")
-            {
-                Response.Redirect($"~/User/EventDetails.aspx?eventid={eventId}");
-            }
-        
-    }
-
-        public string GetButtonText(object eventId)
-        {
-            string role = Session["Role"].ToString();
-            return role == "Volunteer" ? "Apply to Volunteer" : "Register";
-        }
-    }
+						int count = (int)checkCmd.ExecuteScalar();
+						if (count == 0)
+						{
+							SqlCommand insertCmd = new SqlCommand("INSERT INTO BookmarkedEvents (UserID, EventID) VALUES (@UserID, @EventID)", conn);
+							insertCmd.Parameters.AddWithValue("@UserID", UserId);
+							insertCmd.Parameters.AddWithValue("@EventID", eventId);
+							insertCmd.ExecuteNonQuery();
+							ScriptManager.RegisterStartupScript(this, GetType(), "bookmarkSuccess", "alert('Event bookmarked successfully.');", true);
+						}
+						else
+						{
+							ScriptManager.RegisterStartupScript(this, GetType(), "alreadyBookmarked", "alert('Event already bookmarked.');", true);
+						}
+					}
+					break;
+			}
+		}
+	}
 }

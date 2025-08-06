@@ -78,6 +78,15 @@ namespace Authentication.User
 		protected global::System.Web.UI.WebControls.Label lblLocation;
 
 		/// <summary>
+		/// lblMode control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.WebControls.Label lblMode;
+
+		/// <summary>
 		/// lblCategory control.
 		/// </summary>
 		/// <remarks>
@@ -87,13 +96,13 @@ namespace Authentication.User
 		protected global::System.Web.UI.WebControls.Label lblCategory;
 
 		/// <summary>
-		/// lblMode control.
+		/// lblFee control.
 		/// </summary>
 		/// <remarks>
 		/// Auto-generated field.
 		/// To modify move field declaration from designer file to code-behind file.
 		/// </remarks>
-		protected global::System.Web.UI.WebControls.Label lblMode;
+		protected global::System.Web.UI.WebControls.Label lblFee;
 
 		/// <summary>
 		/// lblDeadline control.
@@ -105,6 +114,15 @@ namespace Authentication.User
 		protected global::System.Web.UI.WebControls.Label lblDeadline;
 
 		/// <summary>
+		/// lblTerms control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.WebControls.Label lblTerms;
+
+		/// <summary>
 		/// lblStatus control.
 		/// </summary>
 		/// <remarks>
@@ -112,6 +130,15 @@ namespace Authentication.User
 		/// To modify move field declaration from designer file to code-behind file.
 		/// </remarks>
 		protected global::System.Web.UI.WebControls.Label lblStatus;
+
+		/// <summary>
+		/// lblOrganizer control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.WebControls.Label lblOrganizer;
 
 		/// <summary>
 		/// lblEmail control.
@@ -130,33 +157,6 @@ namespace Authentication.User
 		/// To modify move field declaration from designer file to code-behind file.
 		/// </remarks>
 		protected global::System.Web.UI.WebControls.Label lblPhone;
-
-		/// <summary>
-		/// lblFee control.
-		/// </summary>
-		/// <remarks>
-		/// Auto-generated field.
-		/// To modify move field declaration from designer file to code-behind file.
-		/// </remarks>
-		protected global::System.Web.UI.WebControls.Label lblFee;
-
-		/// <summary>
-		/// lblTerms control.
-		/// </summary>
-		/// <remarks>
-		/// Auto-generated field.
-		/// To modify move field declaration from designer file to code-behind file.
-		/// </remarks>
-		protected global::System.Web.UI.WebControls.Label lblTerms;
-
-		/// <summary>
-		/// lblOrganizer control.
-		/// </summary>
-		/// <remarks>
-		/// Auto-generated field.
-		/// To modify move field declaration from designer file to code-behind file.
-		/// </remarks>
-		protected global::System.Web.UI.WebControls.Label lblOrganizer;
 
 		/// <summary>
 		/// pnlVolunteerCategories control.

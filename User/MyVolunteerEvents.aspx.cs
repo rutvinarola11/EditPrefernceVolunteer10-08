@@ -39,7 +39,7 @@ namespace Authentication.User
                         va.Status,
                         va.UserID AS VolunteerID,
                         vc.CategoryName,
-                        vd.IsCompleted
+                        ISNULL(vd.IsCompleted, 0) AS IsCompleted
                     FROM VolunteerApplications va
                     INNER JOIN Events e ON va.EventID = e.EventID
                     LEFT JOIN VolunteerDuties vd ON va.EventID = vd.EventID AND va.UserID = vd.VolunteerID
@@ -94,18 +94,6 @@ namespace Authentication.User
 			{
 				Response.Redirect($"~/User/Feedback.aspx?eventId={eventId}");
 			}
-		}
-
-		// Optional: if you ever bind certificate visibility dynamically in code-behind
-		protected bool GetCertificateVisibility(object dataItem)
-		{
-			var row = dataItem as DataRowView;
-			if (row == null) return false;
-
-			bool isCompleted = row["IsCompleted"] != DBNull.Value && Convert.ToBoolean(row["IsCompleted"]);
-			DateTime eventDate = row["Date"] != DBNull.Value ? Convert.ToDateTime(row["Date"]) : DateTime.MaxValue;
-
-			return isCompleted && eventDate <= DateTime.Today;
 		}
 	}
 }

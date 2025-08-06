@@ -1,29 +1,23 @@
 ﻿<%@ Page Title="Edit Volunteering Preference" Language="C#" MasterPageFile="~/MasterPage.Master" AutoEventWireup="true" CodeBehind="EditVolunteerPreference.aspx.cs" Inherits="Authentication.User.EditVolunteerPreference" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-    <div class="container my-5 p-4 bg-light border shadow-sm rounded" style="max-width: 700px;">
-        <h2 class="text-center text-primary fw-bold mb-4">
-            ✏️ Edit Volunteering Preference
-        </h2>
+    <div class="container mt-5">
+        <h2>Edit Volunteering Preference</h2>
 
-        <asp:Panel ID="pnlEditPreference" runat="server">
-            <!-- Event Info (Optional) -->
-            <asp:Literal ID="litEventDetails" runat="server" />
+        <asp:Label ID="lblMessage" runat="server" CssClass="text-success fw-bold"></asp:Label>
 
-            <!-- Alert Message -->
-            <asp:Label ID="lblMessage" runat="server" CssClass="d-block mt-2 mb-3 text-center fw-semibold"></asp:Label>
+        <asp:Panel ID="pnlEdit" runat="server" Visible="false">
+            <div class="mb-3">
+                <label class="form-label">Event Title:</label>
+                <asp:Label ID="lblEventTitle" runat="server" CssClass="text-light fw-semibold"></asp:Label>
+            </div>
 
-            <!-- Role Selection -->
-            <div class="mb-4">
-                <label for="ddlRoles" class="form-label fw-semibold">Select Preferred Role:</label>
+            <div class="mb-3">
+                <label class="form-label">Select Role:</label>
                 <asp:DropDownList ID="ddlRoles" runat="server" CssClass="form-select" />
             </div>
 
-            <!-- Buttons -->
-            <div class="d-flex justify-content-end">
-                <asp:Button ID="btnUpdate" runat="server" Text="✅ Update Preference" CssClass="btn btn-primary fw-semibold me-2" OnClick="btnUpdate_Click" />
-                <asp:Button ID="btnCancel" runat="server" Text="❌ Cancel" CssClass="btn btn-outline-secondary fw-semibold" PostBackUrl="~/User/ManageVolunteeringEvents.aspx" />
-            </div>
+            <asp:Button ID="btnSave" runat="server" CssClass="btn btn-primary" Text="Save Preference" OnClick="btnSave_Click" />
         </asp:Panel>
     </div>
 </asp:Content>

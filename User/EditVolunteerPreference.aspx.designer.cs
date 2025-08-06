@@ -15,24 +15,6 @@ namespace Authentication.User
 	{
 
 		/// <summary>
-		/// pnlEditPreference control.
-		/// </summary>
-		/// <remarks>
-		/// Auto-generated field.
-		/// To modify move field declaration from designer file to code-behind file.
-		/// </remarks>
-		protected global::System.Web.UI.WebControls.Panel pnlEditPreference;
-
-		/// <summary>
-		/// litEventDetails control.
-		/// </summary>
-		/// <remarks>
-		/// Auto-generated field.
-		/// To modify move field declaration from designer file to code-behind file.
-		/// </remarks>
-		protected global::System.Web.UI.WebControls.Literal litEventDetails;
-
-		/// <summary>
 		/// lblMessage control.
 		/// </summary>
 		/// <remarks>
@@ -40,6 +22,24 @@ namespace Authentication.User
 		/// To modify move field declaration from designer file to code-behind file.
 		/// </remarks>
 		protected global::System.Web.UI.WebControls.Label lblMessage;
+
+		/// <summary>
+		/// pnlEdit control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.WebControls.Panel pnlEdit;
+
+		/// <summary>
+		/// lblEventTitle control.
+		/// </summary>
+		/// <remarks>
+		/// Auto-generated field.
+		/// To modify move field declaration from designer file to code-behind file.
+		/// </remarks>
+		protected global::System.Web.UI.WebControls.Label lblEventTitle;
 
 		/// <summary>
 		/// ddlRoles control.
@@ -51,21 +51,12 @@ namespace Authentication.User
 		protected global::System.Web.UI.WebControls.DropDownList ddlRoles;
 
 		/// <summary>
-		/// btnUpdate control.
+		/// btnSave control.
 		/// </summary>
 		/// <remarks>
 		/// Auto-generated field.
 		/// To modify move field declaration from designer file to code-behind file.
 		/// </remarks>
-		protected global::System.Web.UI.WebControls.Button btnUpdate;
-
-		/// <summary>
-		/// btnCancel control.
-		/// </summary>
-		/// <remarks>
-		/// Auto-generated field.
-		/// To modify move field declaration from designer file to code-behind file.
-		/// </remarks>
-		protected global::System.Web.UI.WebControls.Button btnCancel;
+		protected global::System.Web.UI.WebControls.Button btnSave;
 	}
 }

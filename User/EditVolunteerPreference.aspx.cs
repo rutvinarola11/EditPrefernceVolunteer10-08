@@ -2,105 +2,146 @@
 using System.Configuration;
 using System.Data.SqlClient;
 using System.Web.UI;
+using System.Web.UI.WebControls;
 
 namespace Authentication.User
 {
-	public partial class EditVolunteerPreference : System.Web.UI.Page
+	public partial class EditVolunteerPreference : Page
 	{
+		protected int EventID;
+		protected int VolunteerID;
+
 		protected void Page_Load(object sender, EventArgs e)
 		{
+			if (Session["UserID"] == null)
+			{
+				Response.Redirect("~/Login.aspx");
+				return;
+			}
+
+			if (!int.TryParse(Request.QueryString["eventid"], out EventID))
+			{
+				lblMessage.Text = "Invalid Event ID.";
+				return;
+			}
+
+			VolunteerID = Convert.ToInt32(Session["UserID"]);
+
 			if (!IsPostBack)
 			{
-				if (Request.QueryString["eventid"] != null && Session["UserID"] != null)
+				LoadEventTitle();
+				LoadRoles();
+			}
+		}
+
+		private void LoadEventTitle()
+		{
+			string constr = ConfigurationManager.ConnectionStrings["constr"].ConnectionString;
+			string query = "SELECT Title FROM Events WHERE EventID = @EventID";
+
+			using (SqlConnection con = new SqlConnection(constr))
+			{
+				SqlCommand cmd = new SqlCommand(query, con);
+				cmd.Parameters.AddWithValue("@EventID", EventID);
+				con.Open();
+
+				object title = cmd.ExecuteScalar();
+				if (title != null)
 				{
-					int eventId = Convert.ToInt32(Request.QueryString["eventid"]);
-					int userId = Convert.ToInt32(Session["UserID"]);
-					LoadVolunteerRoles();
-					LoadCurrentPreference(eventId, userId);
+					lblEventTitle.Text = title.ToString();
+					pnlEdit.Visible = true;
 				}
 				else
 				{
-					lblMessage.Text = "⚠️ Invalid request.";
-					btnUpdate.Enabled = false;
+					lblMessage.Text = "Event not found.";
+					pnlEdit.Visible = false;
 				}
 			}
 		}
 
-		private void LoadVolunteerRoles()
+		private void LoadRoles()
 		{
-			string connStr = ConfigurationManager.ConnectionStrings["constr"].ConnectionString;
+			ddlRoles.Items.Clear();
+			string constr = ConfigurationManager.ConnectionStrings["constr"].ConnectionString;
 
-			using (SqlConnection conn = new SqlConnection(connStr))
+			// Load all available categories
+			using (SqlConnection con = new SqlConnection(constr))
 			{
-				string query = "SELECT CategoryName FROM VolunteerCategories";
-				SqlCommand cmd = new SqlCommand(query, conn);
-				conn.Open();
-				SqlDataReader reader = cmd.ExecuteReader();
-				ddlRoles.DataSource = reader;
-				ddlRoles.DataTextField = "CategoryName";
-				ddlRoles.DataValueField = "CategoryName";
-				ddlRoles.DataBind();
-				conn.Close();
-			}
-		}
+				string query = "SELECT CategoryID, CategoryName, RequiredVolunteers, AllocatedVolunteers FROM VolunteerCategories WHERE EventID = @EventID";
+				SqlCommand cmd = new SqlCommand(query, con);
+				cmd.Parameters.AddWithValue("@EventID", EventID);
+				con.Open();
 
-		private void LoadCurrentPreference(int eventId, int userId)
-		{
-			string connStr = ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString;
-			using (SqlConnection conn = new SqlConnection(connStr))
-			{
-				string query = @"SELECT RoleTitle FROM VolunteerApplications 
-                                 WHERE EventID = @EventID AND UserID = @UserID";
-				SqlCommand cmd = new SqlCommand(query, conn);
-				cmd.Parameters.AddWithValue("@EventID", eventId);
-				cmd.Parameters.AddWithValue("@UserID", userId);
-				conn.Open();
-				object result = cmd.ExecuteScalar();
-				conn.Close();
-
-				if (result != null)
+				SqlDataReader dr = cmd.ExecuteReader();
+				while (dr.Read())
 				{
-					string currentRole = result.ToString();
-					ddlRoles.SelectedValue = currentRole;
+					int required = Convert.ToInt32(dr["RequiredVolunteers"]);
+					int allocated = Convert.ToInt32(dr["AllocatedVolunteers"]);
+					bool isAvailable = allocated < required;
+
+					ListItem item = new ListItem();
+					item.Text = dr["CategoryName"].ToString() + " (" + (required - allocated) + " slots left)";
+					item.Value = dr["CategoryID"].ToString();
+					item.Enabled = isAvailable;
+
+					ddlRoles.Items.Add(item);
 				}
+				dr.Close();
 			}
-		}
 
-		protected void btnUpdate_Click(object sender, EventArgs e)
-		{
-			if (Request.QueryString["eventid"] != null && Session["UserID"] != null)
+			// Preselect current role
+			using (SqlConnection con = new SqlConnection(constr))
 			{
-				int eventId = Convert.ToInt32(Request.QueryString["eventid"]);
-				int userId = Convert.ToInt32(Session["UserID"]);
-				string newRole = ddlRoles.SelectedValue;
+				string query = "SELECT CategoryID FROM VolunteerDuties WHERE EventID = @EventID AND VolunteerID = @VolunteerID";
+				SqlCommand cmd = new SqlCommand(query, con);
+				cmd.Parameters.AddWithValue("@EventID", EventID);
+				cmd.Parameters.AddWithValue("@VolunteerID", VolunteerID);
+				con.Open();
 
-				string connStr = ConfigurationManager.ConnectionStrings["ConnectionString"].ConnectionString;
-				using (SqlConnection conn = new SqlConnection(connStr))
+				object roleId = cmd.ExecuteScalar();
+				if (roleId != null)
 				{
-					string query = @"UPDATE VolunteerApplications 
-                                     SET RoleTitle = @RoleTitle 
-                                     WHERE EventID = @EventID AND UserID = @UserID";
-					SqlCommand cmd = new SqlCommand(query, conn);
-					cmd.Parameters.AddWithValue("@RoleTitle", newRole);
-					cmd.Parameters.AddWithValue("@EventID", eventId);
-					cmd.Parameters.AddWithValue("@UserID", userId);
-
-					conn.Open();
-					int rowsAffected = cmd.ExecuteNonQuery();
-					conn.Close();
-
-					if (rowsAffected > 0)
+					ListItem item = ddlRoles.Items.FindByValue(roleId.ToString());
+					if (item != null)
 					{
-						lblMessage.CssClass = "text-success fw-bold";
-						lblMessage.Text = "✅ Role preference updated successfully!";
-					}
-					else
-					{
-						lblMessage.CssClass = "text-danger fw-bold";
-						lblMessage.Text = "❌ Failed to update preference.";
+						item.Selected = true;
 					}
 				}
 			}
+		}
+
+		protected void btnSave_Click(object sender, EventArgs e)
+		{
+			if (ddlRoles.SelectedItem == null || ddlRoles.SelectedValue == "")
+			{
+				lblMessage.Text = "Please select a role.";
+				return;
+			}
+
+			int categoryId = Convert.ToInt32(ddlRoles.SelectedValue);
+			string constr = ConfigurationManager.ConnectionStrings["constr"].ConnectionString;
+
+			using (SqlConnection con = new SqlConnection(constr))
+			{
+				string query = @"
+                    IF EXISTS (SELECT * FROM VolunteerDuties WHERE EventID = @EventID AND VolunteerID = @VolunteerID)
+                    BEGIN
+                        UPDATE VolunteerDuties SET CategoryID = @CategoryID WHERE EventID = @EventID AND VolunteerID = @VolunteerID
+                    END
+                    ELSE
+                    BEGIN
+                        INSERT INTO VolunteerDuties (EventID, VolunteerID, CategoryID) VALUES (@EventID, @VolunteerID, @CategoryID)
+                    END";
+
+				SqlCommand cmd = new SqlCommand(query, con);
+				cmd.Parameters.AddWithValue("@EventID", EventID);
+				cmd.Parameters.AddWithValue("@VolunteerID", VolunteerID);
+				cmd.Parameters.AddWithValue("@CategoryID", categoryId);
+				con.Open();
+				cmd.ExecuteNonQuery();
+			}
+
+			lblMessage.Text = "Role preference saved successfully!";
 		}
 	}
 }

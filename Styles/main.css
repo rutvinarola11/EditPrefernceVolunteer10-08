@@ -1,4 +1,6 @@
-﻿/* Reset & Base Styling */
+﻿/* ===============================================
+   🔁 RESET & BASE STYLING
+   =============================================== */
 * {
     margin: 0;
     padding: 0;
@@ -7,14 +9,68 @@
 
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #22252c;
-    color: #c0b3a0;
+    background: linear-gradient(180deg, #f5f5dc 0%, #ffffff 100%);
+    color: #4a4a4a;
     line-height: 1.6;
 }
 
-/* Navbar */
+/* ===============================================
+   👤 AVATAR STYLING
+   =============================================== */
+.avatar-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #f5f5dc 0%, #ffffff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #004d40; /* Deep teal text */
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* ===============================================
+   📜 SCROLLING TEXT BAR
+   =============================================== */
+/* 🔹 Scrolling Text Bar */
+.scrolling-text {
+    background: linear-gradient(to right, #f7f7f5, #eae7dc); /* Elegant beige gradient */
+    color: #333;
+    font-size: 16px;
+    padding: 10px 0;
+    border-top: 1px solid #ddd;
+    border-bottom: 1px solid #ddd;
+    overflow: hidden;
+    position: relative;
+    font-weight: 500;
+}
+
+/* 🔹 Animation Container */
+.scrolling-content {
+    display: inline-block;
+    white-space: nowrap;
+    animation: scroll-left 25s linear infinite;
+    padding-left: 100%;
+}
+
+/* 🔹 Animation Keyframes */
+@keyframes scroll-left {
+    0% {
+        transform: translateX(0%);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+/* ===============================================
+   📌 NAVBAR STYLING
+   =============================================== */
 .navbar {
-    background-color: #3f3250;
+    background: linear-gradient(90deg, #008080 0%, #70c1b3 100%);
     padding: 12px 20px;
     display: flex;
     justify-content: space-between;
@@ -28,7 +84,7 @@ body {
 }
 
 .navbar a {
-    color: #c0b3a0;
+    color: #ffffff;
     text-decoration: none;
     padding: 10px 14px;
     font-size: 16px;
@@ -38,7 +94,7 @@ body {
 }
 
     .navbar a:hover {
-        background-color: #e14658;
+        background-color: #8e4480; /* Plum hover */
         color: #fff;
     }
 
@@ -54,22 +110,26 @@ body {
 .navbar-right a {
     display: block;
     padding: 8px 12px;
-    background-color: #444;
+    background-color: #008080;
     border-radius: 4px;
 }
 
-/* Headings */
+/* ===============================================
+   🟪 HEADING STYLING
+   =============================================== */
 h2 {
-    color: #e14658;
+    color: #8e4480; /* Plum */
     text-align: center;
     font-size: 30px;
     margin-bottom: 20px;
 }
 
-/* Container */
+/* ===============================================
+   📦 CONTAINER & CONTENT STYLING
+   =============================================== */
 .container, .content-placeholder {
     padding: 30px 20px;
-    background-color: #22252c;
+    background-color: #ffffff;
     border-radius: 8px;
 }
 
@@ -78,38 +138,39 @@ h2 {
     box-shadow: 0 0 10px rgba(0,0,0,0.1);
 }
 
-/* Form Container */
+/* ===============================================
+   📝 FORM STYLING
+   =============================================== */
 .form-container {
     width: 100%;
     max-width: 500px;
     margin: 40px auto;
-    background-color: #f5f8fc;
+    background-color: #ffffff;
     padding: 30px;
     border-radius: 10px;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
-/* Inputs */
-.inputbox {
+.inputbox, .form-control {
     width: 100%;
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 6px;
     background-color: #fff;
-    color: #3f3250;
+    color: #4a4a4a;
     margin-top: 5px;
+    font-size: 16px;
 }
 
-    .inputbox:focus {
-        border-color: #e14658;
-        background-color: #f0f4f8;
+    .inputbox:focus, .form-control:focus {
+        border-color: #8e4480;
+        background-color: #f9f9f9;
         outline: none;
     }
 
-/* Submit Button */
 .submit-button {
     display: inline-block;
-    background-color: #e14658;
+    background: linear-gradient(90deg, #008080 0%, #70c1b3 100%);
     color: white;
     padding: 12px 20px;
     border: none;
@@ -117,45 +178,222 @@ h2 {
     cursor: pointer;
     font-size: 16px;
     transition: background-color 0.3s ease;
-    width: auto;
     margin-top: 10px;
+    width: auto;
 }
 
     .submit-button:hover {
-        background-color: #3f3250;
+        background-color: #8e4480;
         color: white;
     }
 
-/* Table Styling */
-td {
-    padding: 12px;
-    color: #3f3250;
-    font-weight: bold;
+/* ===============================================
+   📊 TABLE STYLING (Volunteer Table)
+   =============================================== */
+.volunteer-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #ffffff;
+    color: #4a4a4a;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    border-radius: 6px;
+    overflow: hidden;
 }
 
-/* Validation Message */
+    .volunteer-table th,
+    .volunteer-table td {
+        padding: 12px 16px;
+        border-bottom: 1px solid #ddd;
+        text-align: left;
+    }
+
+    .volunteer-table th {
+        background-color: #8e4480;
+        color: #ffffff;
+        font-weight: bold;
+    }
+
+    .volunteer-table tr:nth-child(even) {
+        background-color: #fdfbd4;
+    }
+
+    .volunteer-table tr:hover {
+        background-color: #ffeef7;
+    }
+
+/* ===============================================
+   ✅ MESSAGE STYLES
+   =============================================== */
+.success-message {
+    font-size: 13px;
+    margin-top: 5px;
+    color: limegreen !important;
+}
+
 .error-message {
     font-size: 13px;
     margin-top: 5px;
-    color: red;
+    color: red !important;
 }
 
-/* Footer */
-footer {
-    background-color: #3f3250;
-    color: #aaaaaa;
+.message {
+    background-color: #f5f5f5;
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: bold;
     text-align: center;
-    padding: 12px;
-    font-size: 14px;
-    margin-top: 40px;
+    border: 1px solid #ccc;
+    margin-bottom: 15px;
 }
 
-    footer:hover {
-        background-color: #e14658;
-        color: #fff;
+/* ===============================================
+   📋 FORM CONTROL GROUPS
+   =============================================== */
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* ===============================================
+   🟦 BUTTON GROUPS & FILTERS
+   =============================================== */
+.button-group {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.button-group-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.filter-box {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.filter-content {
+    background-color: #ffffff;
+    padding: 25px 30px;
+    border-radius: 10px;
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+    max-width: 800px;
+    width: 100%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    width: 200px;
+}
+
+/* Filter Button Changes */
+.filter-content .submit-button {
+    background-color: #008080 !important;
+    color: #fff !important;
+    font-weight: 600;
+}
+
+.filter-content .inputbox,
+.filter-content input[type="text"],
+.filter-content select {
+    color: #333 !important;
+    background-color: #fff !important;
+    border: 1px solid #ccc;
+}
+
+.filter-content label {
+    color: #4a4a4a !important;
+}
+
+/* ===============================================
+   🖼️ CARD & GRID STYLING
+   =============================================== */
+.card {
+    background-color: #ffffff;
+    color: #4a4a4a;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease-in-out;
+    text-align: center;
+}
+
+    .card:hover {
+        transform: translateY(-5px);
     }
 
-/* Responsive Design */
+.grid {
+    display: grid;
+    gap: 20px;
+}
+
+.grid-3 {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.grid-2 {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+/* ===============================================
+   🎉 BANNER STYLING
+   =============================================== */
+.banner {
+    padding: 60px 20px;
+    text-align: center;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, #008080, #20b2aa);
+    color: #fff;
+}
+
+    .banner h1 {
+        font-size: 36px;
+        color: #fdfbd4;
+    }
+
+/* ===============================================
+   📄 CERTIFICATE PREVIEW & CONTAINER
+   =============================================== */
+.certificate-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+}
+
+.certificate-card, .certificate-preview {
+    border: 5px double #000;
+    padding: 40px;
+    text-align: center;
+    background-color: #fff;
+    color: #333;
+    width: 80%;
+}
+
+.certificate-preview {
+    font-size: 18px;
+    border-radius: 10px;
+    padding: 30px;
+}
+
+.highlight {
+    font-weight: bold;
+    font-size: 24px;
+    color: #8e4480;
+}
+
+/* ===============================================
+   📱 RESPONSIVE DESIGN
+   =============================================== */
 @media (max-width: 600px) {
     .form-container {
         padding: 20px;
@@ -186,10 +424,6 @@ footer {
         grid-template-columns: 1fr !important;
     }
 
-    .submit-button {
-        width: 100%;
-    }
-
     .filter-content {
         flex-direction: column;
         align-items: stretch;
@@ -201,261 +435,73 @@ footer {
     }
 }
 
-/* Card Component */
-.card {
-    background-color: #2f3340;
-    color: #fff;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
-    transition: transform 0.2s ease-in-out;
+/* ===============================================
+   🦶 FOOTER STYLING
+   =============================================== */
+footer {
+    background-color: #008080;
+    color: #ffffff;
     text-align: center;
+    padding: 12px;
+    font-size: 14px;
+    margin-top: 40px;
 }
 
-    .card:hover {
-        transform: translateY(-5px);
+    footer:hover {
+        background-color: #8e4480;
+        color: #fff;
     }
-
-/* Grid Layout */
-.grid {
-    display: grid;
-    gap: 20px;
+select {
+    background-color: #e0f7fa;
+    color: #004d40;
+    border: 1px solid #008080;
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 16px;
+    appearance: none;
 }
 
-.grid-3 {
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-}
+    select:focus {
+        border: 2px solid #26a69a;
+        background-color: #b2ebf2;
+        box-shadow: 0 0 5px #26a69a;
+    }
+/*==============================
+    Event Banner
+    (BrowseEvent.aspx)
+================================
+*/
 
-.grid-2 {
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-}
-
-/* Banner */
-.banner {
-    padding: 60px 20px;
-    border-radius: 10px;
-    color: #fff;
-    text-align: center;
+.event-banner {
+    background-size: cover;
+    background-position: center;
+    height: 280px;
+    position: relative;
+    border-radius: 12px;
     margin-bottom: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    background-repeat: no-repeat;
 }
 
-    .banner h1 {
-        font-size: 36px;
-        color: #e14658;
-    }
-
-.certificate-container {
-    display: flex;
-    justify-content: center;
-    margin-top: 50px;
-}
-
-.certificate-card {
-    border: 5px double #000;
-    padding: 40px;
-    width: 80%;
-    text-align: center;
-    background-color: #fff;
-    color: #333;
-}
-
-.highlight {
-    font-weight: bold;
-    font-size: 24px;
-    color: #3f3250;
-}
-
-/* Volunteer Table Styling */
-.volunteer-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-    background-color: #f5f8fc;
-    color: #3f3250;
-    border: 1px solid #ccc;
-    font-size: 16px;
-    border-radius: 6px;
-    overflow: hidden;
-}
-
-    .volunteer-table th,
-    .volunteer-table td {
-        padding: 12px 16px;
-        border-bottom: 1px solid #ddd;
-        text-align: left;
-    }
-
-    .volunteer-table th {
-        background-color: #e14658;
-        color: #ffffff;
-        font-weight: bold;
-    }
-
-    .volunteer-table tr:nth-child(even) {
-        background-color: #fff;
-    }
-
-    .volunteer-table tr:hover {
-        background-color: #f1e9ee;
-    }
-
-.success-message {
-    font-size: 13px;
-    margin-top: 5px;
-    color: limegreen;
-}
-
-.form-control {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
-    background-color: #fff;
-    color: #3f3250;
-    font-size: 16px;
-    margin-top: 5px;
-    transition: border 0.3s ease;
-}
-
-    .form-control:focus {
-        border-color: #e14658;
-        outline: none;
-        background-color: #f9f9f9;
-    }
-
-.form-group {
-    margin-bottom: 20px;
-}
-
-/*.message {
-    display: block;
-    padding: 10px;
-    margin-bottom: 20px;
-    border-radius: 5px;
-    font-weight: bold;
-    text-align: center;
-}*/
-
-.button-group {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.certificate-preview {
-    background-color: #fff;
-    color: #000;
-    padding: 30px;
-    border: 5px double #000;
-    border-radius: 10px;
-    font-size: 18px;
-    text-align: center;
-    width: 100%;
-}
-
-.form-container,
-.filter-content,
-.form-container * {
-    color: #222 !important;
-}
-
-    .form-container label,
-    .filter-content label,
-    .form-group label {
-        color: #222 !important;
-        font-weight: 600;
-    }
-
-    .form-container input::placeholder,
-    .filter-content input::placeholder,
-    .inputbox::placeholder,
-    .form-control::placeholder {
-        color: #888 !important;
-    }
-
-    .form-container input,
-    .form-container select,
-    .form-container textarea,
-    .filter-content input,
-    .filter-content select,
-    .filter-content textarea {
-        background-color: #fff !important;
-        color: #222 !important;
-        border: 1px solid #ccc;
-    }
-
-/* Layout styling */
-.message {
-    background-color: #f5f5f5;
-    padding: 10px;
-    border-radius: 5px;
-    font-weight: bold;
-    text-align: center;
-    border: 1px solid #ccc;
-    margin-bottom: 15px;
-}
-
-/* Color override */
-.success-message {
-    color: green !important;
-}
-
-.error-message {
-    color: red !important;
-}
-/* ✅ Final Fix to make sure submit button is styled properly */
-.form-container .submit-button {
-    background-color: #e14658 !important;
-    color: #fff !important;
-}
-/* BrowseEvents Filter Section Layout */
-.filter-box {
-    display: flex;
-    justify-content: center;
-    margin: 30px 0;
-}
-
-.filter-content {
-    background-color: #f5f6fa;
-    padding: 25px 30px;
-    border-radius: 10px;
-    display: flex;
-    align-items: flex-end;
-    gap: 20px;
-    flex-wrap: wrap;
-    max-width: 800px;
-    width: 100%;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-}
-
-.filter-group {
+.banner-overlay {
+    background-color: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    height: 100%;
     display: flex;
     flex-direction: column;
-    width: 200px;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    border-radius: 12px;
 }
 
-.button-group-vertical {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+.banner-title {
+    font-size: 2.8rem;
+    font-weight: bold;
+    margin-bottom: 10px;
 }
 
-/* Adjust buttons to prevent full width */
-.filter-content .submit-button {
-    background-color: #e14658 !important;
-    color: #fff !important;
-    font-weight: 600;
-}
-/* Make filter section input text darker for readability */
-.filter-content .inputbox,
-.filter-content input[type="text"],
-.filter-content select {
-    color: #333 !important; /* dark text */
-    background-color: #fff !important; /* white background */
-    border: 1px solid #ccc;
-}
-
-.filter-content label {
-    color: #3f3250 !important; /* consistent with your theme */
+.banner-subtitle {
+    font-size: 1.2rem;
+    font-weight: 300;
 }
